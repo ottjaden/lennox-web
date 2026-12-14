@@ -19,7 +19,7 @@ export const site = {
   contact: {
     person: "Jaden Ott",
     firstName: "Jaden",
-    email: "hallo@lennoxstudio.ch",
+    email: "lennoxstudio5000@gmail.com", // später evtl. hallo@lennoxstudio.ch
     phone: "+41 79 625 37 04",
     phoneHref: "+41796253704",
     whatsapp: "41796253704", // ohne + und ohne Leerzeichen
