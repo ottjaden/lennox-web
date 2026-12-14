@@ -87,3 +87,27 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* ── Weitblick (Stil Lissabon): Video ohne jegliche Bedienelemente ── */
+video.wb-video::-webkit-media-controls,
+video.wb-video::-webkit-media-controls-panel,
+video.wb-video::-webkit-media-controls-overlay-play-button,
+video.wb-video::-webkit-media-controls-start-playback-button,
+video.wb-video::-webkit-media-controls-play-button,
+video.wb-video::-webkit-media-controls-timeline {
+  display: none !important;
+  -webkit-appearance: none;
+  opacity: 0 !important;
+}
+
+/* Einstiegs-Animationen, ausgelöst sobald <html data-entered> gesetzt ist */
+.wb-rise { transform: translateY(115%); transition: transform 1.5s cubic-bezier(.16, 1, .3, 1); }
+.wb-fade { opacity: 0; transform: translateY(12px); transition: opacity 1.2s ease, transform 1.2s cubic-bezier(.16, 1, .3, 1); }
+.wb-zoom { transform: scale(1.3); transition: transform 2.8s cubic-bezier(.16, 1, .3, 1); }
+:root[data-entered] .wb-rise,
+:root[data-entered] .wb-fade,
+:root[data-entered] .wb-zoom { transform: none; opacity: 1; }
+@keyframes wb-pulse {
+  0% { transform: scale(1); opacity: 0.8; }
+  100% { transform: scale(1.55); opacity: 0; }
+}

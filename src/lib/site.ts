@@ -342,14 +342,14 @@ export const demos = [
   {
     slug: "reisebuero",
     style: "Lissabon",
-    styleTagline: "Mit echten Fotos",
-    styleText: "Grosse Bilder, warme Stimmung. Für Betriebe mit schönen Fotos.",
+    styleTagline: "Filmisch & bildstark",
+    styleText: "Video-Intro, Fotos im Vollbild, grosse leichte Schrift. Für Betriebe mit starken Bildern.",
     name: "Weitblick Reisen",
     type: "Reisebüro",
     url: "weitblick-reisen.ch",
     description:
-      "Ein bildstarker Auftritt für ein Reisebüro. Grosse Fotos, Reisen nach Kategorie filtern und direkt eine Reise anfragen.",
-    features: ["Grosse Fotos", "Filter", "Reise-Details", "Anfrageformular"],
+      "Ein filmischer Auftritt für ein Reisebüro: Start mit Vollbild-Video, Reiseziele als Vollbild-Fotos, die beim Scrollen übereinander gleiten, und direkte Anfrage.",
+    features: ["Video-Intro", "Vollbild-Fotos", "Scroll-Effekte", "Anfrageformular"],
     theme: "weitblick",
   },
   {

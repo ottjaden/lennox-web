@@ -5,6 +5,8 @@ import oeschinensee from "@/assets/reisen/oeschinensee.jpg";
 import neuschwanstein from "@/assets/reisen/neuschwanstein.jpg";
 import eibsee from "@/assets/reisen/eibsee.jpg";
 import kauai from "@/assets/reisen/kauai.jpg";
+import strand from "@/assets/reisen/strand.jpg";
+import introPoster from "@/assets/reisen/intro-poster.jpg";
 
 export type Trip = {
   id: string;
@@ -24,8 +26,13 @@ export const weitblick = {
   phone: "062 000 00 03",
   email: "hallo@weitblick-reisen.ch",
   hours: "Mo – Fr 9:00 – 18:00 · Sa 9:00 – 13:00",
-  hero: oeschinensee,
-  categories: ["Alle", "Schweiz", "Berge", "Seen", "Kultur", "Strand"],
+  hero: strand,
+  heroCaption: "Kauai, Hawaii",
+  intro: {
+    poster: introPoster,
+    video: "/videos/weitblick-intro.mp4",
+    videoSmall: "/videos/weitblick-intro-sm.mp4",
+  },
   trips: [
     {
       id: "rigi",

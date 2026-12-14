@@ -1,18 +1,18 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { weitblick, type Trip } from "@/lib/demos/reisebuero";
 
 const trips = weitblick.trips as readonly Trip[];
 
-/** Reise-Raster mit Filter, Detail-Ansicht und Anfrageformular */
+/**
+ * Destinationen als Vollbild-Fotos, die sich beim Scrollen übereinander schieben,
+ * dazu Detail-Ansicht und Anfrageformular.
+ */
 export function WeitblickTrips({ children }: { children?: React.ReactNode }) {
-  const [filter, setFilter] = useState("Alle");
   const [detail, setDetail] = useState<Trip | null>(null);
   const [selected, setSelected] = useState("");
-
-  const visible = filter === "Alle" ? trips : trips.filter((t) => t.categories.includes(filter));
 
   const askFor = (id: string) => {
     setSelected(id);
@@ -34,136 +34,217 @@ export function WeitblickTrips({ children }: { children?: React.ReactNode }) {
 
   useEffect(() => {
     if (!detail) return;
-    document.body.style.overflow = "hidden";
+    const root = document.documentElement;
+    root.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setDetail(null);
     window.addEventListener("keydown", onKey);
     return () => {
-      document.body.style.overflow = "";
+      root.style.overflow = "";
       window.removeEventListener("keydown", onKey);
     };
   }, [detail]);
 
   return (
     <>
-      <section id="reisen" className="scroll-mt-24 mx-auto max-w-6xl px-5 py-20 sm:py-28">
-        <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
-          <div>
-            <p className="text-sm uppercase tracking-[0.2em] text-[#c2562f]">Unsere Reisen</p>
-            <h2 className="mt-3 font-fraunces text-4xl leading-tight sm:text-6xl">Wohin soll es gehen?</h2>
-          </div>
-          <div className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] md:mx-0 md:px-0">
-            {weitblick.categories.map((c) => (
-              <button
-                key={c}
-                onClick={() => setFilter(c)}
-                className={`shrink-0 rounded-full border px-4 py-2 text-sm transition-colors ${
-                  filter === c ? "border-[#1c2a2b] bg-[#1c2a2b] text-white" : "border-[#1c2a2b]/20 hover:border-[#1c2a2b]"
-                }`}
-              >
-                {c}
-              </button>
-            ))}
+      <section id="reisen" className="scroll-mt-[var(--bar)] bg-[#0e1615] text-white">
+        <div className="px-5 pt-24 pb-16 sm:px-10 sm:pt-36 sm:pb-24">
+          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <h2 className="font-fraunces text-5xl leading-[0.95] font-light tracking-[-0.03em] sm:text-8xl">
+              Fünf Orte,
+              <br />
+              <em className="text-[#f0a37c]">die wir lieben.</em>
+            </h2>
+            <p className="max-w-sm leading-relaxed text-white/60">
+              Jede dieser Reisen haben wir selbst erlebt. Scroll weiter und lass dich treiben.
+            </p>
           </div>
         </div>
-
-        <div className="mt-12 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-          {visible.map((t, i) => (
-            <button
-              key={t.id}
-              onClick={() => setDetail(t)}
-              className={`group text-left animate-rise ${i === 0 && filter === "Alle" ? "sm:col-span-2" : ""}`}
-              style={{ animationDelay: `${i * 70}ms` }}
-            >
-              <div className={`relative overflow-hidden rounded-2xl ${i === 0 && filter === "Alle" ? "aspect-[16/10] sm:aspect-[16/9]" : "aspect-[4/5]"}`}>
-                <Image
-                  src={t.image}
-                  alt={t.title}
-                  fill
-                  placeholder="blur"
-                  sizes="(min-width: 1024px) 66vw, (min-width: 640px) 50vw, 100vw"
-                  className="object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-105"
-                />
-                <span className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-xs font-medium backdrop-blur">
-                  {t.days} {t.days === 1 ? "Tag" : "Tage"}
-                </span>
-              </div>
-              <div className="mt-4 flex items-start justify-between gap-4">
-                <div>
-                  <p className="text-sm text-[#1c2a2b]/60">{t.place}</p>
-                  <h3 className="mt-1 font-fraunces text-2xl leading-snug">{t.title}</h3>
-                </div>
-                <p className="shrink-0 pt-6 text-sm font-medium">{t.price}</p>
-              </div>
-            </button>
-          ))}
-        </div>
+        <TripStack onDetail={setDetail} />
       </section>
 
       {children}
 
       {/* Anfrage */}
-      <section id="anfrage" className="scroll-mt-24 bg-[#1c2a2b] text-[#f5f0e8]">
-        <div className="mx-auto grid max-w-6xl gap-12 px-5 py-20 sm:py-28 lg:grid-cols-[0.9fr_1.1fr]">
+      <section id="anfrage" className="scroll-mt-[var(--bar)] bg-[#0e1615] text-[#f4efe7]">
+        <div className="grid gap-14 px-5 py-24 sm:px-10 sm:py-36 lg:grid-cols-[1fr_1.05fr] lg:gap-20">
           <div>
-            <p className="text-sm uppercase tracking-[0.2em] text-[#e9a27f]">Reise anfragen</p>
-            <h2 className="mt-3 font-fraunces text-4xl leading-tight sm:text-5xl">Erzähl uns von deiner Traumreise.</h2>
-            <p className="mt-6 max-w-md leading-relaxed text-[#f5f0e8]/70">
+            <p className="text-xs uppercase tracking-[0.3em] text-[#f0a37c]">Reise anfragen</p>
+            <h2 className="mt-5 font-fraunces text-5xl leading-[0.95] font-light tracking-[-0.03em] sm:text-7xl">
+              Erzähl uns von <em className="text-[#f0a37c]">deiner</em> Traumreise.
+            </h2>
+            <p className="mt-8 max-w-md leading-relaxed text-white/60">
               Wir melden uns innert 24 Stunden mit einem persönlichen Vorschlag. Die Beratung ist kostenlos und unverbindlich.
             </p>
-            <div className="mt-10 space-y-2 text-[#f5f0e8]/80">
-              <p>{weitblick.address}</p>
-              <p>{weitblick.phone} · {weitblick.email}</p>
-              <p className="text-[#f5f0e8]/55">{weitblick.hours}</p>
-            </div>
+            <dl className="mt-12 grid max-w-md gap-6 border-t border-white/15 pt-8 text-sm sm:grid-cols-2">
+              <div>
+                <dt className="text-white/45">Besuch</dt>
+                <dd className="mt-1">{weitblick.address}</dd>
+              </div>
+              <div>
+                <dt className="text-white/45">Kontakt</dt>
+                <dd className="mt-1">{weitblick.phone}<br />{weitblick.email}</dd>
+              </div>
+              <div className="sm:col-span-2">
+                <dt className="text-white/45">Öffnungszeiten</dt>
+                <dd className="mt-1">{weitblick.hours}</dd>
+              </div>
+            </dl>
           </div>
           <InquiryForm selected={selected} setSelected={setSelected} />
         </div>
       </section>
 
-      {/* Detail-Ansicht */}
-      {detail && (
-        <div className="fixed inset-0 z-[80] flex items-end justify-center sm:items-center sm:p-6" role="dialog" aria-modal="true" aria-label={detail.title}>
-          <div className="absolute inset-0 bg-[#1c2a2b]/70 backdrop-blur-sm animate-fade" onClick={() => setDetail(null)} />
-          <div className="relative max-h-[92svh] w-full max-w-4xl overflow-y-auto rounded-t-3xl bg-[#fffdf9] sm:rounded-3xl animate-rise">
-            <div className="relative aspect-[16/9]">
-              <Image src={detail.image} alt={detail.title} fill placeholder="blur" sizes="(min-width: 900px) 900px, 100vw" className="object-cover" />
-              <button
-                onClick={() => setDetail(null)}
-                className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-xl backdrop-blur"
-                aria-label="Schliessen"
-              >
-                ×
-              </button>
-            </div>
-            <div className="grid gap-8 p-6 sm:p-10 md:grid-cols-[1.3fr_1fr]">
-              <div>
-                <p className="text-sm text-[#1c2a2b]/60">{detail.place} · {detail.days} Tage</p>
-                <h3 className="mt-2 font-fraunces text-3xl leading-tight sm:text-4xl">{detail.title}</h3>
-                <p className="mt-4 leading-relaxed text-[#1c2a2b]/75">{detail.teaser}</p>
+      {detail && <TripDetail trip={detail} onClose={() => setDetail(null)} onAsk={() => askFor(detail.id)} />}
+    </>
+  );
+}
+
+/** Vollbild-Karten, die beim Scrollen übereinander gleiten. Die vordere drückt die hintere leicht zurück. */
+function TripStack({ onDetail }: { onDetail: (t: Trip) => void }) {
+  const cards = useRef<(HTMLDivElement | null)[]>([]);
+  const inners = useRef<(HTMLDivElement | null)[]>([]);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const vh = window.innerHeight;
+      cards.current.forEach((_, i) => {
+        const inner = inners.current[i];
+        const next = cards.current[i + 1];
+        if (!inner) return;
+        const p = next ? Math.min(1, Math.max(0, 1 - next.getBoundingClientRect().top / vh)) : 0;
+        inner.style.transform = `scale(${1 - p * 0.12})`;
+        inner.style.filter = `brightness(${1 - p * 0.55})`;
+        inner.style.borderRadius = `${p * 28}px`;
+      });
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      cancelAnimationFrame(raf);
+    };
+  }, []);
+
+  return (
+    <div>
+      {trips.map((t, i) => (
+        <div
+          key={t.id}
+          ref={(el) => {
+            cards.current[i] = el;
+          }}
+          className="sticky top-[var(--bar)] h-[calc(100svh-var(--bar))] min-h-[560px] overflow-hidden"
+        >
+          <div
+            ref={(el) => {
+              inners.current[i] = el;
+            }}
+            className="relative h-full w-full origin-top overflow-hidden will-change-transform"
+          >
+            <Image src={t.image} alt={t.title} fill placeholder="blur" sizes="100vw" className="object-cover" />
+            <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(10,16,15,0.45)_0%,rgba(10,16,15,0)_28%,rgba(10,16,15,0)_50%,rgba(10,16,15,0.8)_100%)]" />
+
+            <div className="absolute inset-x-0 top-0 flex items-start justify-between px-5 pt-24 text-white sm:px-10 sm:pt-28">
+              <span className="font-fraunces text-lg font-light">
+                {String(i + 1).padStart(2, "0")} <span className="text-white/50">/ {String(trips.length).padStart(2, "0")}</span>
+              </span>
+              <div className="flex flex-wrap justify-end gap-2">
+                {t.categories.map((c) => (
+                  <span key={c} className="rounded-full border border-white/35 px-3 py-1 text-xs backdrop-blur-sm">
+                    {c}
+                  </span>
+                ))}
               </div>
-              <div>
-                <p className="text-sm font-medium">Inklusive</p>
-                <ul className="mt-3 space-y-2 text-[15px] text-[#1c2a2b]/80">
-                  {detail.highlights.map((h) => (
-                    <li key={h} className="flex gap-2">
-                      <span className="text-[#c2562f]">—</span> {h}
-                    </li>
-                  ))}
-                </ul>
-                <p className="mt-6 font-fraunces text-2xl">{detail.price}</p>
-                <p className="text-xs text-[#1c2a2b]/50">pro Person im Doppelzimmer</p>
-                <button
-                  onClick={() => askFor(detail.id)}
-                  className="mt-5 w-full rounded-full bg-[#c2562f] py-3.5 font-medium text-white transition-colors hover:bg-[#1c2a2b]"
-                >
-                  Diese Reise anfragen
-                </button>
+            </div>
+
+            <div className="absolute inset-x-0 bottom-0 px-5 pb-10 text-white sm:px-10 sm:pb-14">
+              <p className="text-xs uppercase tracking-[0.3em] text-white/75">{t.place}</p>
+              <h3 className="mt-3 max-w-5xl font-fraunces text-5xl leading-[0.92] font-light tracking-[-0.03em] text-balance sm:text-8xl lg:text-[8.5rem]">
+                {t.title}
+              </h3>
+              <div className="mt-8 flex flex-col gap-5 border-t border-white/25 pt-6 sm:flex-row sm:items-center sm:justify-between">
+                <p className="text-white/85">
+                  {t.days} Tage <span className="mx-2 text-white/40">·</span> {t.price}
+                </p>
+                <div className="flex gap-3">
+                  <button
+                    onClick={() => onDetail(t)}
+                    className="flex-1 rounded-full bg-white px-6 py-3.5 text-sm font-medium text-[#14201f] transition-colors hover:bg-[#f0a37c] sm:flex-none"
+                  >
+                    Details ansehen
+                  </button>
+                  <a
+                    href="#anfrage"
+                    data-trip={t.id}
+                    className="flex-1 rounded-full border border-white/50 px-6 py-3.5 text-center text-sm backdrop-blur-md transition-colors hover:bg-white/15 sm:flex-none"
+                  >
+                    Anfragen
+                  </a>
+                </div>
               </div>
             </div>
           </div>
         </div>
-      )}
-    </>
+      ))}
+    </div>
+  );
+}
+
+function TripDetail({ trip, onClose, onAsk }: { trip: Trip; onClose: () => void; onAsk: () => void }) {
+  return (
+    <div className="fixed inset-0 z-[80] flex items-end justify-center sm:items-center sm:p-6" role="dialog" aria-modal="true" aria-label={trip.title}>
+      <div className="absolute inset-0 bg-[#0e1615]/80 backdrop-blur-md animate-fade" onClick={onClose} />
+      <div className="relative grid max-h-[94svh] w-full max-w-6xl overflow-y-auto rounded-t-[2rem] bg-[#f4efe7] text-[#14201f] sm:rounded-[2rem] md:grid-cols-[1.15fr_1fr] md:overflow-hidden animate-rise">
+        <div className="relative aspect-[4/3] md:aspect-auto md:min-h-[600px]">
+          <Image src={trip.image} alt={trip.title} fill placeholder="blur" sizes="(min-width: 768px) 55vw, 100vw" className="object-cover" />
+          <button
+            onClick={onClose}
+            className="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full bg-white/90 text-2xl leading-none backdrop-blur md:hidden"
+            aria-label="Schliessen"
+          >
+            ×
+          </button>
+        </div>
+        <div className="flex flex-col p-6 sm:p-10 md:overflow-y-auto">
+          <div className="flex items-start justify-between gap-4">
+            <p className="text-xs uppercase tracking-[0.3em] text-[#14201f]/55">{trip.place} · {trip.days} Tage</p>
+            <button
+              onClick={onClose}
+              className="-mr-2 -mt-2 hidden h-11 w-11 items-center justify-center rounded-full text-2xl leading-none hover:bg-[#14201f]/5 md:flex"
+              aria-label="Schliessen"
+            >
+              ×
+            </button>
+          </div>
+          <h3 className="mt-4 font-fraunces text-4xl leading-[0.95] font-light tracking-[-0.03em] sm:text-6xl">{trip.title}</h3>
+          <p className="mt-6 leading-relaxed text-[#14201f]/70">{trip.teaser}</p>
+          <p className="mt-8 text-xs uppercase tracking-[0.3em] text-[#14201f]/55">Inklusive</p>
+          <ul className="mt-3 divide-y divide-[#14201f]/10 border-y border-[#14201f]/10">
+            {trip.highlights.map((h) => (
+              <li key={h} className="py-3 text-[15px]">{h}</li>
+            ))}
+          </ul>
+          <div className="mt-auto pt-8">
+            <p className="font-fraunces text-3xl font-light">{trip.price}</p>
+            <p className="text-xs text-[#14201f]/50">pro Person im Doppelzimmer</p>
+            <button
+              onClick={onAsk}
+              className="mt-5 w-full rounded-full bg-[#14201f] py-4 font-medium text-white transition-colors hover:bg-[#c2562f]"
+            >
+              Diese Reise anfragen
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
   );
 }
 
@@ -172,26 +253,27 @@ function InquiryForm({ selected, setSelected }: { selected: string; setSelected:
 
   if (sent !== null) {
     return (
-      <div className="rounded-3xl bg-[#f5f0e8] p-8 text-[#1c2a2b] sm:p-10">
-        <p className="font-fraunces text-3xl">Danke{sent ? `, ${sent}` : ""}!</p>
-        <p className="mt-3 text-[#1c2a2b]/75">Deine Anfrage ist bei uns. Wir melden uns innert 24 Stunden mit einem persönlichen Vorschlag.</p>
-        <p className="mt-4 text-xs text-[#1c2a2b]/45">(Demo: Es wurde keine echte Anfrage gesendet.)</p>
+      <div className="self-start rounded-[2rem] bg-[#f4efe7] p-8 text-[#14201f] sm:p-12">
+        <p className="font-fraunces text-4xl font-light">Danke{sent ? `, ${sent}` : ""}!</p>
+        <p className="mt-3 text-[#14201f]/70">Deine Anfrage ist bei uns. Wir melden uns innert 24 Stunden mit einem persönlichen Vorschlag.</p>
+        <p className="mt-4 text-xs text-[#14201f]/45">(Demo: Es wurde keine echte Anfrage gesendet.)</p>
         <button onClick={() => setSent(null)} className="mt-6 text-sm underline underline-offset-4">Neue Anfrage</button>
       </div>
     );
   }
 
-  const field = "w-full rounded-xl border border-[#1c2a2b]/15 bg-white px-4 py-3.5 text-base text-[#1c2a2b] focus:border-[#c2562f] focus:outline-none";
-  const label = "mb-1.5 block text-sm text-[#1c2a2b]/70";
+  const field =
+    "w-full border-0 border-b border-white/25 bg-transparent px-0 py-3 text-base text-white placeholder:text-white/30 focus:border-[#f0a37c] focus:outline-none focus:ring-0 [&>option]:text-[#14201f]";
+  const label = "block text-xs uppercase tracking-[0.2em] text-white/45";
   return (
     <form
       onSubmit={(e) => {
         e.preventDefault();
         setSent(String(new FormData(e.currentTarget).get("name") || ""));
       }}
-      className="rounded-3xl bg-[#f5f0e8] p-6 text-[#1c2a2b] sm:p-10"
+      className="self-start rounded-[2rem] border border-white/12 bg-white/[0.04] p-6 sm:p-10"
     >
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-7 sm:grid-cols-2">
         <label className="block sm:col-span-2">
           <span className={label}>Reise</span>
           <select value={selected} onChange={(e) => setSelected(e.target.value)} className={field}>
@@ -223,10 +305,10 @@ function InquiryForm({ selected, setSelected }: { selected: string; setSelected:
         </label>
         <label className="block sm:col-span-2">
           <span className={label}>Wünsche (optional)</span>
-          <textarea name="wuensche" rows={3} placeholder="Budget, Hotelwünsche, besondere Anlässe …" className={field} />
+          <textarea name="wuensche" rows={2} placeholder="Budget, Hotelwünsche, besondere Anlässe …" className={field} />
         </label>
       </div>
-      <button type="submit" className="mt-6 w-full rounded-full bg-[#c2562f] py-4 font-medium text-white transition-colors hover:bg-[#1c2a2b]">
+      <button type="submit" className="mt-10 w-full rounded-full bg-[#f0a37c] py-4 font-medium text-[#14201f] transition-colors hover:bg-white">
         Unverbindlich anfragen
       </button>
     </form>

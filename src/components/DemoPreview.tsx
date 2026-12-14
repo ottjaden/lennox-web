@@ -3,7 +3,7 @@ import "@fontsource-variable/playfair-display";
 import "@fontsource-variable/fredoka";
 import "@fontsource-variable/fraunces";
 import "@fontsource/bebas-neue";
-import oeschinensee from "@/assets/reisen/oeschinensee.jpg";
+import strand from "@/assets/reisen/strand.jpg";
 
 /** Kleine Miniaturen der Demo-Websites für die Karten. */
 export function DemoPreview({ theme }: { theme: "sole" | "rapido" | "weitblick" | "strike" }) {
@@ -72,19 +72,18 @@ function MailandPreview() {
 
 function LissabonPreview() {
   return (
-    <div className="relative aspect-[4/3] overflow-hidden bg-[#1c2a2b]">
-      <Image src={oeschinensee} alt="" fill placeholder="blur" sizes="(min-width: 768px) 40vw, 90vw" className="object-cover" />
-      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(18,28,29,0.5),transparent_35%,transparent_50%,rgba(18,28,29,0.8))]" />
+    <div className="relative aspect-[4/3] overflow-hidden bg-[#0e1615]">
+      <Image src={strand} alt="" fill placeholder="blur" sizes="(min-width: 768px) 40vw, 90vw" className="object-cover" />
+      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(10,16,15,0.35),transparent_30%,transparent_45%,rgba(10,16,15,0.75))]" />
       <div className="absolute inset-x-0 top-0 flex items-center justify-between px-5 pt-4 text-white">
-        <span className="font-fraunces text-[13px]">Weitblick<span className="text-[#e9a27f]">.</span></span>
-        <span className="rounded-full bg-white/20 px-2 py-0.5 text-[8px] backdrop-blur">Beratung</span>
+        <span className="font-fraunces text-[13px] font-light">Weitblick.</span>
+        <span className="rounded-full border border-white/80 px-2 py-0.5 text-[8px]">Anfragen</span>
       </div>
-      <div className="absolute inset-x-0 bottom-0 px-5 pb-5 text-white">
-        <p className="text-[8px] uppercase tracking-[0.2em] text-white/80">Reisebüro in Aarau</p>
-        <p className="mt-1 font-fraunces text-[1.6rem] leading-[1.02] sm:text-[1.9rem]">
-          Die schönsten Orte.
-          <br />
-          <em className="text-[#f2c3a6]">Persönlich geplant.</em>
+      <div className="absolute inset-x-0 bottom-0 px-5 pb-4 text-white">
+        <p className="text-[7px] uppercase tracking-[0.3em] text-white/80">Reisebüro in Aarau · seit 1999</p>
+        <p className="font-fraunces text-[4.6rem] leading-[0.86] font-light tracking-[-0.055em] sm:text-[5.4rem]">Weitblick</p>
+        <p className="mt-2 border-t border-white/30 pt-2 text-[9px]">
+          Die schönsten Orte der Welt. <em className="font-fraunces text-[#f6c3a5]">Persönlich geplant.</em>
         </p>
       </div>
     </div>
