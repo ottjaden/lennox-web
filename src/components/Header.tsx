@@ -24,32 +24,23 @@ export function Header() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50">
-      <div
-        className={`transition-all duration-300 ${
-          scrolled || open ? "border-b border-line/70 bg-ink/80 backdrop-blur-xl" : "border-b border-transparent"
-        }`}
-      >
+      <div className={`transition-colors duration-300 ${scrolled || open ? "border-b border-line bg-bg/90 backdrop-blur-md" : "border-b border-transparent"}`}>
         <div className="container-x flex h-16 items-center justify-between sm:h-20">
           <Logo />
-          <nav className="hidden items-center gap-1 md:flex" aria-label="Hauptnavigation">
+          <nav className="hidden items-center gap-8 md:flex" aria-label="Hauptnavigation">
             {site.nav.map((item) => {
               const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
               return (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`rounded-full px-4 py-2 text-sm font-medium transition-colors ${
-                    active ? "text-lime" : "text-paper/75 hover:text-paper"
-                  }`}
+                  className={`text-[15px] transition-colors ${active ? "text-fg underline decoration-accent decoration-2 underline-offset-[6px]" : "text-fg/70 hover:text-fg"}`}
                 >
                   {item.label}
                 </Link>
               );
             })}
-            <Link
-              href="/kontakt"
-              className="ml-3 rounded-full bg-lime px-5 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-white"
-            >
+            <Link href="/kontakt" className="rounded-full bg-fg px-5 py-2.5 text-[15px] font-medium text-bg transition-colors hover:bg-accent">
               {site.cta.primary}
             </Link>
           </nav>
@@ -60,37 +51,24 @@ export function Header() {
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
           >
-            <span className={`absolute h-0.5 w-6 bg-paper transition-transform duration-300 ${open ? "rotate-45" : "-translate-y-1.5"}`} />
-            <span className={`absolute h-0.5 w-6 bg-paper transition-transform duration-300 ${open ? "-rotate-45" : "translate-y-1.5"}`} />
+            <span className={`absolute h-[1.5px] w-6 bg-fg transition-transform duration-300 ${open ? "rotate-45" : "-translate-y-1"}`} />
+            <span className={`absolute h-[1.5px] w-6 bg-fg transition-transform duration-300 ${open ? "-rotate-45" : "translate-y-1"}`} />
           </button>
         </div>
       </div>
 
-      {/* Mobile menu */}
-      <div
-        className={`fixed inset-x-0 top-16 bottom-0 bg-ink transition-all duration-300 md:hidden ${
-          open ? "visible opacity-100" : "invisible opacity-0"
-        }`}
-      >
-        <nav className="container-x flex h-full flex-col pt-8 pb-10" aria-label="Mobile Navigation">
-          {site.nav.map((item, i) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="border-b border-line py-5 font-display text-4xl font-bold tracking-tight"
-              style={{ transitionDelay: `${i * 40}ms` }}
-            >
+      <div className={`fixed inset-x-0 top-16 bottom-0 bg-bg transition-opacity duration-300 md:hidden ${open ? "visible opacity-100" : "invisible opacity-0"}`}>
+        <nav className="container-x flex h-full flex-col pt-6 pb-10" aria-label="Mobile Navigation">
+          {site.nav.map((item) => (
+            <Link key={item.href} href={item.href} className="border-b border-line py-5 font-display text-4xl font-semibold tracking-[-0.03em]">
               {item.label}
             </Link>
           ))}
           <div className="mt-auto space-y-4">
-            <Link
-              href="/kontakt"
-              className="flex w-full items-center justify-center rounded-full bg-lime py-4 text-base font-semibold text-ink"
-            >
+            <Link href="/kontakt" className="flex w-full items-center justify-center rounded-full bg-fg py-4 text-base font-medium text-bg">
               {site.cta.primary}
             </Link>
-            <a href={`tel:${site.contact.phoneHref}`} className="block text-center text-sm text-mute">
+            <a href={`tel:${site.contact.phoneHref}`} className="block text-center text-sm text-muted">
               oder ruf an: {site.contact.phone}
             </a>
           </div>

@@ -47,10 +47,15 @@ export const site = {
   home: {
     hero: {
       eyebrow: "Webdesign aus dem Aargau",
-      titleLines: ["Deine Website.", "Modern, schnell,"],
-      titleHighlight: "ab CHF 99.",
+      title: "Deine Website.",
+      titleSerif: "Modern, schnell,",
+      titleHighlight: "ab CHF 99.–",
       lead: "Für Restaurants, Bars, Lieferdienste, Bowlingcenter und alle Betriebe, die online endlich so gut aussehen wollen wie vor Ort. Persönlich, fair und in wenigen Tagen online.",
-      badges: ["Handy-optimiert", "Bei Google auffindbar", "In ca. 7 Tagen online"],
+      facts: [
+        { value: "CHF 99.–", label: "einmalig für deine Website" },
+        { value: "ca. 7 Tage", label: "bis deine Seite online ist" },
+        { value: "1 Ansprechpartner", label: "von der Idee bis zum Go-live" },
+      ],
     },
     branches: [
       "Restaurants",

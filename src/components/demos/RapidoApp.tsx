@@ -56,7 +56,7 @@ export function RapidoApp() {
   return (
     <div className="min-h-screen bg-[#fff4dc] pb-28 font-fredoka text-[#1f1a17] lg:pb-0">
       {/* Header */}
-      <header className="sticky top-11 z-40 border-b-2 border-[#1f1a17] bg-[#fff4dc]">
+      <header className="sticky top-[var(--bar)] z-40 border-b-2 border-[#1f1a17] bg-[#fff4dc]">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
           <a href="#top" className="flex items-center gap-2">
             <span className="rounded-full bg-[#ff4b2b] px-3.5 py-1 text-xl font-semibold text-white shadow-[3px_3px_0_#1f1a17]">rapido!</span>
@@ -134,7 +134,7 @@ export function RapidoApp() {
       {/* Menu + Cart */}
       <section id="menu" className="mx-auto max-w-6xl scroll-mt-28 px-4 py-12 lg:grid lg:grid-cols-[1fr_22rem] lg:gap-8">
         <div>
-          <nav className="sticky top-[7.1rem] z-30 -mx-4 mb-6 flex gap-2 overflow-x-auto bg-[#fff4dc] px-4 py-3 [scrollbar-width:none]">
+          <nav className="sticky top-[calc(var(--bar)+4.35rem)] z-30 -mx-4 mb-6 flex gap-2 overflow-x-auto bg-[#fff4dc] px-4 py-3 [scrollbar-width:none]">
             {rapido.categories.map((c) => (
               <a
                 key={c.id}

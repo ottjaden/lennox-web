@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { demos, site } from "@/lib/site";
-import { ButtonLink, Check, Eyebrow, SectionHeading, Arrow } from "@/components/ui";
-import { DemoCard } from "@/components/DemoCard";
 import "@fontsource-variable/playfair-display";
 import "@fontsource-variable/playfair-display/wght-italic.css";
+import { site } from "@/lib/site";
+import { ButtonLink, Em, Label, SectionHeading, Arrow } from "@/components/ui";
+import { DemoGrid } from "@/components/DemoGrid";
 import { PricingCards } from "@/components/PricingCards";
 import { CtaBand } from "@/components/CtaBand";
 import { PhotoPlaceholder } from "@/components/PhotoPlaceholder";
@@ -14,118 +14,100 @@ export default function HomePage() {
   return (
     <>
       {/* ── HERO ─────────────────────────────────────────── */}
-      <section className="relative overflow-hidden pt-28 pb-16 sm:pt-40 sm:pb-24">
-        <div className="pointer-events-none absolute inset-0 bg-grid [mask-image:radial-gradient(ellipse_at_30%_20%,black_15%,transparent_65%)]" />
-        <div className="pointer-events-none absolute -top-32 left-[-20%] h-[30rem] w-[30rem] rounded-full bg-lime/20 blur-[130px] sm:left-[10%]" />
-        <div className="container-x relative grid items-center gap-14 lg:grid-cols-[1.25fr_1fr]">
-          <div>
-            <Eyebrow>{hero.eyebrow}</Eyebrow>
-            <h1 className="font-display text-[3.1rem] leading-[0.9] font-extrabold tracking-[-0.035em] sm:text-8xl xl:text-[7.5rem]">
-              {hero.titleLines.map((l, i) => (
-                <span key={l} className="block animate-rise" style={{ animationDelay: `${i * 90}ms` }}>
-                  {l}
-                </span>
-              ))}
-              <span className="mt-1 block animate-rise" style={{ animationDelay: "180ms" }}>
-                <span className="relative inline-block text-lime">
-                  {hero.titleHighlight}
-                  <svg viewBox="0 0 300 20" className="absolute -bottom-2 left-0 w-full text-lime/60" preserveAspectRatio="none" aria-hidden="true">
-                    <path d="M3 14C60 5 180 2 297 9" stroke="currentColor" strokeWidth="5" fill="none" strokeLinecap="round" />
-                  </svg>
-                </span>
-              </span>
+      <section className="pt-28 sm:pt-40">
+        <div className="container-x grid items-end gap-14 lg:grid-cols-[1.35fr_1fr] lg:gap-10">
+          <div className="animate-rise">
+            <Label>{hero.eyebrow}</Label>
+            <h1 className="font-display text-[3.2rem] leading-[0.95] font-semibold tracking-[-0.045em] sm:text-[5.5rem] xl:text-[6.5rem]">
+              {hero.title}
+              <br />
+              <Em>{hero.titleSerif}</Em>
+              <br />
+              <span className="text-accent">{hero.titleHighlight}</span>
             </h1>
-            <p className="mt-8 max-w-xl text-lg leading-relaxed text-paper/70 sm:text-xl animate-rise" style={{ animationDelay: "260ms" }}>
-              {hero.lead}
-            </p>
-            <div className="mt-10 flex flex-col gap-3 sm:flex-row animate-rise" style={{ animationDelay: "340ms" }}>
+            <p className="mt-8 max-w-xl text-lg leading-relaxed text-muted sm:text-xl">{hero.lead}</p>
+            <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
               <ButtonLink href="/kontakt">{site.cta.primary}</ButtonLink>
-              <ButtonLink href="/demos" variant="ghost">{site.cta.secondary}</ButtonLink>
+              <Link href="/demos" className="group inline-flex items-center gap-2 font-medium underline decoration-fg/30 underline-offset-[6px] hover:decoration-fg">
+                {site.cta.secondary}
+              </Link>
             </div>
-            <ul className="mt-10 flex flex-wrap gap-x-6 gap-y-3 text-sm text-paper/70">
-              {hero.badges.map((b) => (
-                <li key={b} className="flex items-center gap-2">
-                  <Check className="h-4 w-4 text-lime" /> {b}
-                </li>
-              ))}
-            </ul>
           </div>
+          <HeroPhone />
+        </div>
 
-          <HeroVisual />
+        <div className="container-x mt-20 sm:mt-28">
+          <dl className="grid border-t border-fg sm:grid-cols-3">
+            {hero.facts.map((f, i) => (
+              <div key={f.label} className={`py-6 sm:py-8 ${i > 0 ? "border-t border-line sm:border-t-0 sm:border-l sm:pl-8" : ""}`}>
+                <dt className="font-display text-3xl font-semibold tracking-[-0.03em]">{f.value}</dt>
+                <dd className="mt-1 text-muted">{f.label}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 
-      {/* ── MARQUEE ──────────────────────────────────────── */}
-      <div className="border-y border-line bg-ink-2 py-5" aria-label="Branchen">
-        <div className="flex overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_10%,black_90%,transparent)]">
-          <div className="flex shrink-0 animate-marquee gap-10 pr-10">
-            {[...branches, ...branches].map((b, i) => (
-              <span key={i} className="flex items-center gap-10 whitespace-nowrap font-display text-2xl font-semibold text-paper/50 sm:text-3xl">
-                {b}
-                <span className="text-lime">✦</span>
+      {/* ── BRANCHEN ─────────────────────────────────────── */}
+      <section className="border-y border-line bg-card">
+        <div className="container-x py-10 sm:py-14">
+          <p className="max-w-5xl font-display text-2xl leading-snug tracking-[-0.02em] text-muted sm:text-4xl">
+            Gemacht für{" "}
+            {branches.map((b, i) => (
+              <span key={b}>
+                <span className="text-fg">{b}</span>
+                {i < branches.length - 2 ? ", " : i === branches.length - 2 ? " und " : "."}
               </span>
             ))}
-          </div>
+          </p>
         </div>
-      </div>
+      </section>
 
       {/* ── PROBLEM ──────────────────────────────────────── */}
       <section className="container-x py-24 sm:py-36">
-        <SectionHeading eyebrow={problem.eyebrow} title={problem.title} lead={problem.lead} />
-        <div className="mt-14 grid gap-4 md:grid-cols-3">
-          {problem.points.map((p, i) => (
-            <div key={p.title} className="group relative overflow-hidden rounded-3xl border border-line bg-ink-2 p-7 sm:p-8">
-              <span className="absolute right-6 top-6 font-mono text-xs text-mute">0{i + 1}</span>
-              <p className="font-display text-5xl font-extrabold tracking-tight text-paper/25 line-through decoration-red-500/70 decoration-[3px] sm:text-6xl">
-                {p.stat}
-              </p>
-              <p className="mt-2 font-display text-xl font-bold">{p.title}</p>
-              <p className="mt-4 leading-relaxed text-mute">{p.text}</p>
+        <SectionHeading label={problem.eyebrow} title={problem.title} lead={problem.lead} />
+        <div className="mt-16 grid gap-10 md:grid-cols-3 md:gap-8">
+          {problem.points.map((p) => (
+            <div key={p.title} className="border-t border-fg pt-6">
+              <p className="font-serif text-5xl italic text-muted line-through decoration-accent decoration-2">{p.stat}</p>
+              <p className="mt-3 font-display text-xl font-semibold tracking-[-0.01em]">{p.title}</p>
+              <p className="mt-3 leading-relaxed text-muted">{p.text}</p>
             </div>
           ))}
         </div>
-        <div className="mt-4 flex flex-col gap-6 rounded-3xl border border-lime/30 bg-[linear-gradient(120deg,rgba(212,255,58,0.12),transparent_60%)] p-7 sm:flex-row sm:items-center sm:p-10">
-          <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-lime text-ink">
-            <Check className="h-7 w-7" />
-          </span>
-          <p className="font-display text-xl font-semibold leading-snug sm:text-2xl">{problem.solution}</p>
+        <div className="mt-16 rounded-2xl bg-dark p-8 text-bg sm:p-12">
+          <p className="text-sm text-bg/55">Die Lösung</p>
+          <p className="mt-3 max-w-3xl font-display text-2xl leading-snug font-medium tracking-[-0.02em] sm:text-3xl">{problem.solution}</p>
         </div>
       </section>
 
       {/* ── DEMOS ────────────────────────────────────────── */}
-      <section className="border-t border-line bg-ink-2/40 py-24 sm:py-36">
+      <section className="border-t border-line bg-card py-24 sm:py-36">
         <div className="container-x">
           <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
-            <SectionHeading eyebrow={demosIntro.eyebrow} title={demosIntro.title} lead={demosIntro.lead} />
-            <Link href="/demos" className="group inline-flex items-center gap-2 font-semibold text-lime">
-              Alle Beispiele <Arrow className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            <SectionHeading label={demosIntro.eyebrow} title={<>So könnte <Em>deine</Em> Website aussehen.</>} lead={demosIntro.lead} />
+            <Link href="/demos" className="group inline-flex shrink-0 items-center gap-2 font-medium">
+              Alle Beispiele <Arrow className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
             </Link>
           </div>
-          <div className="mt-14 grid gap-12 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
-            {demos.map((d, i) => (
-              <DemoCard key={d.slug} demo={d} index={i} />
-            ))}
+          <div className="mt-16">
+            <DemoGrid />
           </div>
         </div>
       </section>
 
       {/* ── ABLAUF ───────────────────────────────────────── */}
       <section className="container-x py-24 sm:py-36">
-        <SectionHeading eyebrow={process.eyebrow} title={process.title} />
-        <ol className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <SectionHeading label={process.eyebrow} title={<>In 4 Schritten <Em>online.</Em></>} />
+        <ol className="mt-16 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
           {process.steps.map((s, i) => (
-            <li key={s.title} className="relative flex flex-col rounded-3xl border border-line bg-ink-2 p-7">
-              <div className="flex items-center justify-between">
-                <span className="font-display text-6xl font-extrabold leading-none text-lime">{i + 1}</span>
-                <span className="rounded-full border border-line px-3 py-1 font-mono text-xs text-mute">{s.duration}</span>
+            <li key={s.title} className="border-t border-fg pt-6">
+              <div className="flex items-baseline justify-between">
+                <span className="font-serif text-4xl italic">{String(i + 1).padStart(2, "0")}</span>
+                <span className="text-sm text-muted">{s.duration}</span>
               </div>
-              <h3 className="mt-8 font-display text-2xl font-bold">{s.title}</h3>
-              <p className="mt-3 leading-relaxed text-mute">{s.text}</p>
-              {i < process.steps.length - 1 && (
-                <span className="absolute -right-3 top-1/2 z-10 hidden h-6 w-6 -translate-y-1/2 items-center justify-center rounded-full bg-lime text-ink lg:flex">
-                  <Arrow className="h-3 w-3" />
-                </span>
-              )}
+              <h3 className="mt-6 font-display text-2xl font-semibold tracking-[-0.02em]">{s.title}</h3>
+              <p className="mt-3 leading-relaxed text-muted">{s.text}</p>
             </li>
           ))}
         </ol>
@@ -135,35 +117,29 @@ export default function HomePage() {
       <section className="border-t border-line py-24 sm:py-36">
         <div className="container-x">
           <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
-            <SectionHeading eyebrow={pricingTeaser.eyebrow} title={pricingTeaser.title} lead={pricingTeaser.lead} />
-            <Link href="/preise" className="group inline-flex items-center gap-2 font-semibold text-lime">
-              Alle Details & FAQ <Arrow className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            <SectionHeading label={pricingTeaser.eyebrow} title={pricingTeaser.title} lead={pricingTeaser.lead} />
+            <Link href="/preise" className="group inline-flex shrink-0 items-center gap-2 font-medium">
+              Alle Details & FAQ <Arrow className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
             </Link>
           </div>
-          <div className="mt-14">
+          <div className="mt-16">
             <PricingCards compact />
           </div>
         </div>
       </section>
 
       {/* ── ÜBER MICH ────────────────────────────────────── */}
-      <section className="container-x py-24 sm:py-32">
-        <div className="grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
-          <PhotoPlaceholder className="mx-auto w-full max-w-md" />
+      <section className="container-x pb-24 sm:pb-36">
+        <div className="grid items-center gap-12 border-t border-line pt-24 sm:pt-36 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+          <PhotoPlaceholder className="mx-auto w-full max-w-sm" />
           <div>
-            <Eyebrow>{aboutTeaser.eyebrow}</Eyebrow>
-            <h2 className="font-display text-[2.5rem] leading-[0.95] font-bold tracking-tight sm:text-6xl">{aboutTeaser.title}</h2>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-paper/70">{aboutTeaser.text}</p>
-            <div className="mt-10 grid max-w-md grid-cols-3 gap-6 border-t border-line pt-8">
-              {site.about.facts.map((f) => (
-                <div key={f.label}>
-                  <p className="font-display text-3xl font-extrabold text-lime sm:text-4xl">{f.value}</p>
-                  <p className="mt-1 text-xs text-mute sm:text-sm">{f.label}</p>
-                </div>
-              ))}
-            </div>
+            <Label>{aboutTeaser.eyebrow}</Label>
+            <h2 className="font-display text-[2.4rem] leading-[1] font-semibold tracking-[-0.035em] sm:text-6xl">
+              Kein Callcenter. <Em>Einfach ich.</Em>
+            </h2>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">{aboutTeaser.text}</p>
             <div className="mt-10">
-              <ButtonLink href="/ueber-mich" variant="ghost">{aboutTeaser.link}</ButtonLink>
+              <ButtonLink href="/ueber-mich" variant="outline">{aboutTeaser.link}</ButtonLink>
             </div>
           </div>
         </div>
@@ -174,19 +150,19 @@ export default function HomePage() {
   );
 }
 
-function HeroVisual() {
+function HeroPhone() {
   return (
-    <div className="relative mx-auto w-full max-w-[22rem] sm:max-w-md lg:max-w-none">
-      {/* Phone */}
-      <div className="relative mx-auto w-[78%] rotate-[3deg] rounded-[2.6rem] border border-white/15 bg-ink-3 p-2.5 shadow-[0_40px_120px_-30px_rgba(212,255,58,0.35)] animate-float [--r:3deg]">
-        <div className="absolute left-1/2 top-4 z-10 h-5 w-20 -translate-x-1/2 rounded-full bg-ink" />
+    <Link href="/demos" className="group mx-auto block w-full max-w-[19rem] lg:mr-0" aria-label="Beispiel-Website ansehen">
+      <div className="rounded-[2.6rem] bg-fg p-2.5 shadow-[0_40px_80px_-40px_rgba(22,21,20,0.6)] transition-transform duration-500 group-hover:-translate-y-1.5">
         <div className="overflow-hidden rounded-[2.1rem] bg-[#f6efe3] text-[#3b2a1e]">
           <div className="relative overflow-hidden px-5 pt-12 pb-6">
             <div className="absolute -right-10 top-6 h-36 w-36 rounded-full bg-[radial-gradient(circle_at_35%_35%,#ffd27a,#e9883e_55%,#b8532b)]" />
             <p className="relative font-playfair text-sm italic">Sole</p>
             <p className="relative mt-8 text-[9px] uppercase tracking-[0.3em] text-[#b8532b]">Cucina italiana</p>
             <p className="relative mt-1 font-playfair text-[2.1rem] leading-[0.95]">
-              Trattoria<br /><em className="text-[#b8532b]">Sole</em>
+              Trattoria
+              <br />
+              <em className="text-[#b8532b]">Sole</em>
             </p>
             <span className="relative mt-4 inline-block rounded-full bg-[#3b2a1e] px-3.5 py-2 text-[10px] text-[#f6efe3]">Tisch reservieren</span>
           </div>
@@ -206,18 +182,9 @@ function HeroVisual() {
           </div>
         </div>
       </div>
-      {/* Floating chips */}
-      <div className="absolute -left-2 top-[18%] rounded-2xl border border-white/10 bg-ink-2/90 px-4 py-3 shadow-xl backdrop-blur sm:-left-8 animate-float [--r:-4deg] [animation-delay:-2s]">
-        <p className="flex items-center gap-2 text-xs text-mute"><span className="h-2 w-2 rounded-full bg-[#28c840]" /> Neue Reservation</p>
-        <p className="mt-1 text-sm font-semibold">Tisch für 4 · 19:30</p>
-      </div>
-      <div className="absolute -right-2 bottom-[16%] rounded-2xl bg-lime px-4 py-3 text-ink shadow-xl sm:-right-6 animate-float [--r:5deg] [animation-delay:-4s]">
-        <p className="text-xs font-medium">Google Bewertung</p>
-        <p className="mt-0.5 font-display text-lg font-bold">★★★★★ 4.9</p>
-      </div>
-      <div className="absolute -bottom-4 left-[6%] rounded-full border border-white/10 bg-ink-2/90 px-4 py-2 font-mono text-xs text-paper/80 shadow-xl backdrop-blur">
-        PageSpeed <span className="text-lime">100</span>
-      </div>
-    </div>
+      <p className="mt-4 text-center text-sm text-muted">
+        Beispiel: Trattoria Sole <span className="inline-block transition-transform group-hover:translate-x-0.5">→</span>
+      </p>
+    </Link>
   );
 }

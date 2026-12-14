@@ -18,7 +18,7 @@ export default function BowlingPage() {
   return (
     <div className="min-h-screen bg-[#07040f] font-grotesk text-white [&_::selection]:bg-[#ff2bd6]">
       {/* Nav */}
-      <header className="sticky top-11 z-40 border-b border-white/10 bg-[#07040f]/85 backdrop-blur-lg">
+      <header className="sticky top-[var(--bar)] z-40 border-b border-white/10 bg-[#07040f]/85 backdrop-blur-lg">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
           <a href="#top" className="font-bebas text-3xl tracking-wider text-[#22e6ff] [text-shadow:0_0_10px_#22e6ff]">
             Strike<span className="text-[#ff2bd6] [text-shadow:0_0_10px_#ff2bd6]">Arena</span>

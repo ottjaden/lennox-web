@@ -22,7 +22,7 @@ export default function SolePage() {
   return (
     <div className="min-h-screen bg-[#f6efe3] font-sans text-[#3b2a1e] [&_::selection]:bg-[#b8532b] [&_::selection]:text-white">
       {/* Nav */}
-      <header className="sticky top-11 z-40 border-b border-[#3b2a1e]/10 bg-[#f6efe3]/90 backdrop-blur">
+      <header className="sticky top-[var(--bar)] z-40 border-b border-[#3b2a1e]/10 bg-[#f6efe3]/90 backdrop-blur">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
           <a href="#top" className="font-playfair text-2xl">
             Trattoria <em className="text-[#b8532b]">Sole</em>

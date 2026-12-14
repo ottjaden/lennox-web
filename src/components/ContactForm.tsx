@@ -63,23 +63,23 @@ export function ContactForm({ preset }: { preset?: string }) {
 
   if (status === "sent") {
     return (
-      <div className="rounded-3xl border border-lime/40 bg-lime/10 p-8 sm:p-10">
-        <p className="font-display text-3xl font-bold">Merci! 🙌</p>
-        <p className="mt-3 text-paper/80">{site.contactPage.success}</p>
+      <div className="rounded-2xl bg-dark p-8 text-bg sm:p-10">
+        <p className="font-display text-3xl font-semibold">Merci!</p>
+        <p className="mt-3 text-bg/75">{site.contactPage.success}</p>
       </div>
     );
   }
 
   return (
-    <form onSubmit={onSubmit} className="rounded-3xl border border-line bg-ink-2 p-6 sm:p-10">
+    <form onSubmit={onSubmit} className="rounded-2xl border border-line bg-card p-6 sm:p-10">
       <fieldset className="mb-8">
-        <legend className="mb-4 text-sm font-medium text-paper/80">Was brauchst du?</legend>
+        <legend className="mb-4 text-sm font-medium text-fg/80">Was brauchst du?</legend>
         <div className="grid grid-cols-2 gap-2.5">
           {site.contactPage.projectTypes.map((t) => (
             <label
               key={t}
-              className={`cursor-pointer rounded-2xl border px-4 py-3.5 text-sm font-medium transition-colors ${
-                projectType === t ? "border-lime bg-lime text-ink" : "border-line hover:border-paper/40"
+              className={`cursor-pointer rounded-xl border px-4 py-3.5 text-sm font-medium transition-colors ${
+                projectType === t ? "border-fg bg-fg text-bg" : "border-line bg-bg hover:border-fg/40"
               }`}
             >
               <input
@@ -103,13 +103,13 @@ export function ContactForm({ preset }: { preset?: string }) {
         <Field label="Telefon" name="telefon" type="tel" placeholder="optional" autoComplete="tel" />
       </div>
       <label className="mt-5 block">
-        <span className="mb-2 block text-sm font-medium text-paper/80">Nachricht *</span>
+        <span className="mb-2 block text-sm font-medium text-fg/80">Nachricht *</span>
         <textarea
           name="nachricht"
           required
           rows={5}
           placeholder="Erzähl mir kurz von deinem Betrieb und was du dir wünschst …"
-          className="w-full resize-y rounded-2xl border border-line bg-ink px-4 py-3.5 text-base text-paper placeholder:text-mute/60 focus:border-lime focus:outline-none"
+          className="w-full resize-y rounded-xl border border-line bg-bg px-4 py-3.5 text-base text-fg placeholder:text-muted/60 focus:border-fg focus:outline-none"
         />
       </label>
       <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
@@ -117,14 +117,14 @@ export function ContactForm({ preset }: { preset?: string }) {
       <button
         type="submit"
         disabled={status === "sending"}
-        className="mt-8 flex w-full items-center justify-center gap-2 rounded-full bg-lime px-6 py-4 text-base font-semibold text-ink transition-colors hover:bg-white disabled:opacity-60"
+        className="mt-8 flex w-full items-center justify-center gap-2 rounded-full bg-fg px-6 py-4 text-base font-medium text-bg transition-colors hover:bg-accent disabled:opacity-60"
       >
         {status === "sending" ? "Wird gesendet …" : "Anfrage senden"}
       </button>
-      <p className="mt-4 text-xs leading-relaxed text-mute">{site.contactPage.privacyNote}</p>
-      {status === "mailto" && <p className="mt-4 rounded-xl bg-white/5 p-4 text-sm text-paper/80">{site.contactPage.mailtoNote}</p>}
+      <p className="mt-4 text-xs leading-relaxed text-muted">{site.contactPage.privacyNote}</p>
+      {status === "mailto" && <p className="mt-4 rounded-xl bg-bg p-4 text-sm text-fg/80">{site.contactPage.mailtoNote}</p>}
       {status === "error" && (
-        <p className="mt-4 rounded-xl bg-red-500/10 p-4 text-sm text-red-300">
+        <p className="mt-4 rounded-xl bg-accent/10 p-4 text-sm text-accent">
           Da ist etwas schiefgelaufen. Schreib mir bitte direkt an {site.contact.email}.
         </p>
       )}
@@ -149,7 +149,7 @@ function Field({
 }) {
   return (
     <label className="block">
-      <span className="mb-2 block text-sm font-medium text-paper/80">
+      <span className="mb-2 block text-sm font-medium text-fg/80">
         {label}
         {required && " *"}
       </span>
@@ -159,7 +159,7 @@ function Field({
         required={required}
         placeholder={placeholder}
         autoComplete={autoComplete}
-        className="w-full rounded-2xl border border-line bg-ink px-4 py-3.5 text-base text-paper placeholder:text-mute/60 focus:border-lime focus:outline-none"
+        className="w-full rounded-xl border border-line bg-bg px-4 py-3.5 text-base text-fg placeholder:text-muted/60 focus:border-fg focus:outline-none"
       />
     </label>
   );

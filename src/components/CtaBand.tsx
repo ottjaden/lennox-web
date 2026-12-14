@@ -1,25 +1,19 @@
 import { site } from "@/lib/site";
-import { ButtonLink } from "./ui";
+import { ButtonLink, Em } from "./ui";
 
 export function CtaBand() {
-  const { title, lead } = site.home.finalCta;
+  const { lead } = site.home.finalCta;
   return (
-    <section className="container-x py-20 sm:py-28">
-      <div className="relative overflow-hidden rounded-[2rem] bg-lime px-6 py-16 text-ink sm:px-14 sm:py-24">
-        <svg viewBox="0 0 400 400" className="pointer-events-none absolute -bottom-16 right-0 hidden h-[24rem] w-[24rem] opacity-[0.08] md:block" aria-hidden="true">
-          <path d="M120 40h70v200h130v70H120z" fill="currentColor" />
-        </svg>
-        <h2 className="relative max-w-3xl font-display text-[2.6rem] leading-[0.92] font-extrabold tracking-tight text-balance sm:text-7xl">
-          {title}
+    <section className="container-x pb-20 sm:pb-28">
+      <div className="rounded-2xl bg-dark px-6 py-16 text-bg sm:px-14 sm:py-24">
+        <h2 className="max-w-3xl font-display text-[2.6rem] leading-[1] font-semibold tracking-[-0.04em] text-balance sm:text-7xl">
+          Bereit für deine <Em>neue</Em> Website?
         </h2>
-        <p className="relative mt-6 max-w-xl text-lg text-ink/75">{lead}</p>
-        <div className="relative mt-10 flex flex-col gap-3 sm:flex-row">
-          <ButtonLink href="/kontakt" variant="dark">{site.cta.primary}</ButtonLink>
-          <a
-            href={`tel:${site.contact.phoneHref}`}
-            className="inline-flex items-center justify-center rounded-full border border-ink/25 px-6 py-3.5 text-[15px] font-semibold hover:bg-ink/5"
-          >
-            {site.contact.phone}
+        <p className="mt-6 max-w-xl text-lg text-bg/65">{lead}</p>
+        <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <ButtonLink href="/kontakt" variant="accent">{site.cta.primary}</ButtonLink>
+          <a href={`tel:${site.contact.phoneHref}`} className="inline-flex items-center justify-center px-6 py-3.5 text-bg/80 underline-offset-4 hover:text-bg hover:underline">
+            oder anrufen: {site.contact.phone}
           </a>
         </div>
       </div>

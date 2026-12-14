@@ -11,9 +11,9 @@ export default function ImpressumPage() {
   const { contact, legal } = site;
   return (
     <>
-      <PageHero eyebrow="Rechtliches" title="Impressum & Datenschutz" />
+      <PageHero label="Rechtliches" title="Impressum & Datenschutz" />
       <div className="container-x pb-28">
-        <div className="max-w-3xl space-y-16 text-paper/80 [&_h2]:font-display [&_h2]:text-3xl [&_h2]:font-bold [&_h2]:text-paper [&_h3]:mt-8 [&_h3]:mb-2 [&_h3]:font-display [&_h3]:text-lg [&_h3]:font-semibold [&_h3]:text-paper [&_p]:leading-relaxed">
+        <div className="max-w-3xl space-y-16 text-fg/80 [&_h2]:font-display [&_h2]:text-3xl [&_h2]:font-semibold [&_h2]:tracking-[-0.03em] [&_h2]:text-fg [&_h3]:mt-8 [&_h3]:mb-2 [&_h3]:font-display [&_h3]:text-lg [&_h3]:font-semibold [&_h3]:text-fg [&_p]:leading-relaxed">
           <section>
             <h2>Impressum</h2>
             <h3>Verantwortlich für den Inhalt</h3>
@@ -28,7 +28,7 @@ export default function ImpressumPage() {
             </p>
             <h3>Kontakt</h3>
             <p>
-              E-Mail: <a className="text-lime" href={`mailto:${contact.email}`}>{contact.email}</a>
+              E-Mail: <a className="underline underline-offset-4 hover:text-accent" href={`mailto:${contact.email}`}>{contact.email}</a>
               <br />
               Telefon: {contact.phone}
             </p>
@@ -87,7 +87,7 @@ export default function ImpressumPage() {
               Du hast jederzeit das Recht auf Auskunft, Berichtigung und Löschung deiner Personendaten. Schreib mir dazu
               einfach an {contact.email}.
             </p>
-            <p className="mt-6 text-sm text-mute">Stand: {legal.lastUpdated}</p>
+            <p className="mt-6 text-sm text-muted">Stand: {legal.lastUpdated}</p>
           </section>
         </div>
       </div>

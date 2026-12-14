@@ -5,39 +5,36 @@ import { Logo } from "./Logo";
 export function Footer() {
   const year = new Date().getFullYear();
   return (
-    <footer className="border-t border-line bg-ink">
+    <footer className="border-t border-line">
       <div className="container-x py-16 sm:py-20">
         <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
             <Logo />
-            <p className="mt-5 max-w-xs text-sm leading-relaxed text-mute">{site.claim}</p>
-            <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-line px-3 py-1.5 text-xs text-mute">
-              <span className="h-1.5 w-1.5 rounded-full bg-lime" /> Verfügbar für neue Projekte
-            </p>
+            <p className="mt-4 max-w-xs leading-relaxed text-muted">{site.claim}</p>
           </div>
           <FooterCol title="Seiten">
             {site.nav.map((n) => (
               <FooterLink key={n.href} href={n.href}>{n.label}</FooterLink>
             ))}
           </FooterCol>
-          <FooterCol title="Demos">
+          <FooterCol title="Beispiele">
             <FooterLink href="/demos/restaurant">Restaurant</FooterLink>
             <FooterLink href="/demos/lieferdienst">Lieferdienst</FooterLink>
             <FooterLink href="/demos/bowling">Bowlingcenter</FooterLink>
           </FooterCol>
           <FooterCol title="Kontakt">
-            <a href={`mailto:${site.contact.email}`} className="text-sm text-paper/80 hover:text-lime break-all">{site.contact.email}</a>
-            <a href={`tel:${site.contact.phoneHref}`} className="text-sm text-paper/80 hover:text-lime">{site.contact.phone}</a>
-            <span className="text-sm text-mute">{site.region}, Schweiz</span>
+            <a href={`mailto:${site.contact.email}`} className="break-all hover:text-accent">{site.contact.email}</a>
+            <a href={`tel:${site.contact.phoneHref}`} className="hover:text-accent">{site.contact.phone}</a>
+            <span className="text-muted">{site.region}, Schweiz</span>
           </FooterCol>
         </div>
       </div>
       <div className="border-t border-line">
-        <div className="container-x flex flex-col gap-3 py-6 text-xs text-mute sm:flex-row sm:items-center sm:justify-between">
-          <p>© {year} {site.name}. Mit Sorgfalt gebaut im Aargau.</p>
-          <div className="flex gap-5">
-            <Link href="/impressum" className="hover:text-paper">Impressum</Link>
-            <Link href="/impressum#datenschutz" className="hover:text-paper">Datenschutz</Link>
+        <div className="container-x flex flex-col gap-3 py-6 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
+          <p>© {year} {site.name}</p>
+          <div className="flex gap-6">
+            <Link href="/impressum" className="hover:text-fg">Impressum</Link>
+            <Link href="/impressum#datenschutz" className="hover:text-fg">Datenschutz</Link>
           </div>
         </div>
       </div>
@@ -48,15 +45,15 @@ export function Footer() {
 function FooterCol({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div>
-      <p className="mb-4 font-mono text-xs uppercase tracking-[0.2em] text-mute">{title}</p>
-      <div className="flex flex-col gap-3">{children}</div>
+      <p className="mb-4 text-sm text-muted">{title}</p>
+      <div className="flex flex-col gap-2.5 text-[15px]">{children}</div>
     </div>
   );
 }
 
 function FooterLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
-    <Link href={href} className="text-sm text-paper/80 transition-colors hover:text-lime">
+    <Link href={href} className="transition-colors hover:text-accent">
       {children}
     </Link>
   );
