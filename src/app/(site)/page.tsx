@@ -6,7 +6,7 @@ import { ButtonLink, Em, Label, SectionHeading, Arrow } from "@/components/ui";
 import { DemoGrid } from "@/components/DemoGrid";
 import { PricingCards } from "@/components/PricingCards";
 import { CtaBand } from "@/components/CtaBand";
-import { PhotoPlaceholder } from "@/components/PhotoPlaceholder";
+import { Portrait } from "@/components/Portrait";
 
 export default function HomePage() {
   const { hero, branches, problem, demosIntro, process, pricingTeaser, aboutTeaser } = site.home;
@@ -131,7 +131,7 @@ export default function HomePage() {
       {/* ── ÜBER MICH ────────────────────────────────────── */}
       <section className="container-x pb-24 sm:pb-36">
         <div className="grid items-center gap-12 border-t border-line pt-24 sm:pt-36 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
-          <PhotoPlaceholder className="mx-auto w-full max-w-sm" />
+          <Portrait className="mx-auto w-full max-w-sm" />
           <div>
             <Label>{aboutTeaser.eyebrow}</Label>
             <h2 className="font-display text-[2.4rem] leading-[1] font-semibold tracking-[-0.035em] sm:text-6xl">

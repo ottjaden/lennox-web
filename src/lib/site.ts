@@ -3,7 +3,6 @@
  *  ZENTRALE INHALTSDATEI – Lennox Studio
  *  Alle Texte, Kontaktdaten und Preise der Agentur-Website.
  *  Einfach hier ändern, alles andere passt sich automatisch an.
- *  Platzhalter sind mit [ECKIGEN KLAMMERN] markiert.
  * ─────────────────────────────────────────────────────────────
  */
 
@@ -18,16 +17,19 @@ export const site = {
   region: "Kanton Aargau",
 
   contact: {
-    person: "Lennox [NACHNAME]",
+    person: "Jaden Ott",
+    firstName: "Jaden",
     email: "hallo@lennoxstudio.ch",
-    phone: "+41 79 000 00 00",
-    phoneHref: "+41790000000",
-    whatsapp: "41790000000", // ohne + und ohne Leerzeichen
-    street: "[STRASSE NR.]",
-    zip: "[PLZ]",
-    city: "[ORT]",
+    phone: "+41 79 625 37 04",
+    phoneHref: "+41796253704",
+    whatsapp: "41796253704", // ohne + und ohne Leerzeichen
+    street: "", // optional, leer = wird nicht angezeigt
+    zip: "5000",
+    city: "Aarau",
     canton: "AG",
-    instagram: "https://instagram.com/[DEIN-HANDLE]",
+    // Social Media: hier später nur den richtigen Kontonamen eintragen
+    instagram: "https://www.instagram.com/lennoxstudio.ch",
+    tiktok: "https://www.tiktok.com/@lennoxstudio.ch",
     responseTime: "Antwort innert 24 Stunden",
   },
 
@@ -132,7 +134,7 @@ export const site = {
     aboutTeaser: {
       eyebrow: "Über mich",
       title: "Kein Callcenter. Einfach ich.",
-      text: "Ich bin Lennox, Webentwickler aus dem Aargau. Bei mir hast du einen persönlichen Ansprechpartner, der deine Nachricht selbst liest und schnell umsetzt.",
+      text: "Ich bin Jaden, Webentwickler aus dem Aargau. Bei mir hast du einen persönlichen Ansprechpartner, der deine Nachricht selbst liest und schnell umsetzt.",
       link: "Mehr über mich",
     },
     finalCta: {
@@ -247,12 +249,12 @@ export const site = {
   // ── Über mich ─────────────────────────────────────────────
   about: {
     eyebrow: "Über mich",
-    title: "Hoi, ich bin Lennox.",
-    lead: "[PLATZHALTER] Junger Webentwickler aus dem Aargau, mit einer Schwäche für gutes Design und schnelle Websites.",
+    title: "Hoi, ich bin Jaden.",
+    lead: "Webentwickler aus Aarau, mit einer Schwäche für gutes Design und schnelle Websites.",
     paragraphs: [
-      "[PLATZHALTER] Schon mit 14 habe ich meine erste Website gebaut, damals für den Fussballclub meines Bruders. Seitdem lässt mich das Thema nicht mehr los. Heute entwickle ich Websites, Web-Apps und Apps mit denselben modernen Technologien, die auch grosse Firmen wie Netflix oder Nike einsetzen.",
-      "[PLATZHALTER] Mir ist aufgefallen: Viele tolle Betriebe in meiner Region haben keine oder eine völlig veraltete Website. Grosse Agenturen sind für sie zu teuer und Baukästen zu kompliziert. Genau da setze ich an.",
-      "[PLATZHALTER] Bei mir gibt es keine Projektmanager, keine Warteschlangen und keine Rechnungen für jedes Telefonat. Du schreibst mir, ich antworte und setze es um.",
+      "Ich entwickle Websites, Web-Apps und Apps mit denselben modernen Technologien, die auch grosse Firmen einsetzen. Schnell, sicher und auf dem Handy genauso gut wie auf dem Computer.",
+      "Mir ist aufgefallen: Viele tolle Betriebe in meiner Region haben keine oder eine veraltete Website. Grosse Agenturen sind für sie zu teuer und Baukästen zu kompliziert. Genau da setze ich an.",
+      "Bei mir gibt es keine Projektmanager, keine Warteschlangen und keine Rechnungen für jedes Telefonat. Du schreibst mir, ich antworte und setze es um.",
     ],
     values: [
       {
@@ -277,7 +279,6 @@ export const site = {
       { value: "24h", label: "Antwortzeit" },
       { value: "100%", label: "Handy-optimiert" },
     ],
-    photoNote: "Platz für dein Foto",
   },
 
   // ── Kontakt ───────────────────────────────────────────────
@@ -293,9 +294,9 @@ export const site = {
 
   // ── Impressum & Datenschutz ───────────────────────────────
   legal: {
-    owner: "[VORNAME NACHNAME]",
+    owner: "Jaden Ott",
     company: "Lennox Studio (Einzelunternehmen)",
-    uid: "[CHE-XXX.XXX.XXX, falls im Handelsregister eingetragen]",
+    uid: "", // z.B. "CHE-123.456.789", sobald im Handelsregister eingetragen
     hostingProvider: "Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, USA",
     lastUpdated: "Dezember 2026",
   },

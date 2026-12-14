@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { site } from "@/lib/site";
 import { Label } from "@/components/ui";
-import { PhotoPlaceholder } from "@/components/PhotoPlaceholder";
+import { Portrait } from "@/components/Portrait";
 import { CtaBand } from "@/components/CtaBand";
 
 export const metadata: Metadata = {
   title: "Über mich",
-  description: "Lennox, junger Webentwickler aus dem Aargau: persönlicher Ansprechpartner, schnelle Umsetzung, faire Preise.",
+  description: "Jaden Ott, Webentwickler aus dem Aargau: persönlicher Ansprechpartner, schnelle Umsetzung, faire Preise.",
 };
 
 export default function UeberMichPage() {
@@ -18,7 +18,7 @@ export default function UeberMichPage() {
           <div>
             <Label>{about.eyebrow}</Label>
             <h1 className="font-display text-6xl leading-[0.95] font-semibold tracking-[-0.045em] sm:text-8xl animate-rise">
-              Hoi, ich bin <em className="font-serif font-normal italic tracking-normal">Lennox.</em>
+              Hoi, ich bin <em className="font-serif font-normal italic tracking-normal">{site.contact.firstName}.</em>
             </h1>
             <p className="mt-8 text-xl leading-relaxed sm:text-2xl">{about.lead}</p>
             <div className="mt-8 space-y-5 text-lg leading-relaxed text-muted">
@@ -27,7 +27,7 @@ export default function UeberMichPage() {
               ))}
             </div>
           </div>
-          <PhotoPlaceholder className="mx-auto w-full max-w-sm lg:sticky lg:top-28" />
+          <Portrait priority className="mx-auto w-full max-w-sm lg:sticky lg:top-28" />
         </div>
       </section>
 

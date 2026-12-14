@@ -15,7 +15,7 @@ export default async function KontaktPage({
 }) {
   const { projekt } = await searchParams;
   const { contact, contactPage } = site;
-  const waText = encodeURIComponent("Hoi Lennox, ich interessiere mich für eine Website für meinen Betrieb.");
+  const waText = encodeURIComponent(`Hoi ${contact.firstName}, ich interessiere mich für eine Website für meinen Betrieb.`);
 
   return (
     <section className="pt-32 pb-24 sm:pt-44 sm:pb-32">

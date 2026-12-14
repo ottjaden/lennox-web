@@ -22,8 +22,12 @@ export default function ImpressumPage() {
               <br />
               {legal.owner}
               <br />
-              {contact.street}
-              <br />
+              {contact.street && (
+                <>
+                  {contact.street}
+                  <br />
+                </>
+              )}
               {contact.zip} {contact.city}, Schweiz
             </p>
             <h3>Kontakt</h3>
@@ -32,8 +36,12 @@ export default function ImpressumPage() {
               <br />
               Telefon: {contact.phone}
             </p>
-            <h3>Unternehmens-Identifikationsnummer (UID)</h3>
-            <p>{legal.uid}</p>
+            {legal.uid && (
+              <>
+                <h3>Unternehmens-Identifikationsnummer (UID)</h3>
+                <p>{legal.uid}</p>
+              </>
+            )}
             <h3>Haftungsausschluss</h3>
             <p>
               Der Autor übernimmt keine Gewähr für die Richtigkeit, Genauigkeit, Aktualität, Zuverlässigkeit und
@@ -62,14 +70,14 @@ export default function ImpressumPage() {
             </p>
             <h3>Verantwortliche Stelle</h3>
             <p>
-              {legal.owner}, {contact.street}, {contact.zip} {contact.city}, {contact.email}
+              {legal.owner}, {contact.street && `${contact.street}, `}{contact.zip} {contact.city}, {contact.email}
             </p>
             <h3>Kontaktformular und E-Mail</h3>
             <p>
               Wenn du mir über das Kontaktformular oder per E-Mail schreibst, bearbeite ich deine Angaben (Name, Betrieb,
               E-Mail, Telefon, Nachricht) ausschliesslich, um deine Anfrage zu beantworten und eine Offerte zu erstellen.
-              Die Daten werden nicht an Dritte verkauft. [Falls du Formspree nutzt: Die Übermittlung erfolgt über den
-              Dienst Formspree Inc., USA.]
+              Die Daten werden nicht an Dritte verkauft.
+              {process.env.NEXT_PUBLIC_FORMSPREE_ID && " Die Übermittlung des Formulars erfolgt über den Dienst Formspree Inc., USA."}
             </p>
             <h3>Hosting und Server-Logfiles</h3>
             <p>
