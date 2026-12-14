@@ -25,7 +25,7 @@ export function DemoGrid({ detailed = false, extra }: { detailed?: boolean; extr
 
   return (
     <>
-      <div className={`grid gap-x-6 gap-y-14 md:grid-cols-2 ${detailed ? "" : "lg:grid-cols-3"}`}>
+      <div className="grid gap-x-6 gap-y-14 md:grid-cols-2 lg:gap-x-10">
         {demos.map((d, i) => (
           <a key={d.slug} href={`/demos/${d.slug}`} onClick={(e) => onOpen(e, d)} className="group block">
             <div data-frame className="transition-transform duration-500 ease-out group-hover:-translate-y-1.5">
@@ -43,10 +43,16 @@ export function DemoGrid({ detailed = false, extra }: { detailed?: boolean; extr
             <div className="mt-5 flex items-start justify-between gap-4">
               <div>
                 <p className="text-sm text-muted">
-                  {String(i + 1).padStart(2, "0")} · {d.type}
+                  Stil {String(i + 1).padStart(2, "0")} · {d.styleTagline}
                 </p>
-                <h3 className="mt-1 font-display text-2xl font-semibold tracking-[-0.02em]">{d.name}</h3>
-                {detailed && <p className="mt-3 max-w-md leading-relaxed text-muted">{d.description}</p>}
+                <h3 className="mt-1 font-display text-3xl font-semibold tracking-[-0.03em]">
+                  <em className="font-serif font-normal italic tracking-normal">{d.style}</em>
+                </h3>
+                <p className="mt-1 text-muted">
+                  Beispiel: {d.name}, {d.type}
+                </p>
+                {detailed && <p className="mt-4 max-w-md leading-relaxed">{d.styleText}</p>}
+                {detailed && <p className="mt-2 max-w-md leading-relaxed text-muted">{d.description}</p>}
                 {detailed && (
                   <ul className="mt-4 flex flex-wrap gap-2">
                     {d.features.map((f) => (
@@ -152,6 +158,7 @@ function DemoViewer({ state, onClosed }: { state: OpenState; onClosed: () => voi
             </svg>
             <span className="truncate">{demo.url}</span>
           </div>
+          <span className="hidden shrink-0 text-sm text-muted xl:block">Stil {demo.style}</span>
           <div className="hidden items-center rounded-full border border-line p-0.5 md:flex" role="group" aria-label="Ansicht">
             {(["desktop", "mobile"] as const).map((d) => (
               <button

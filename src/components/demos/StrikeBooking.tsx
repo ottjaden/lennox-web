@@ -64,14 +64,14 @@ export function StrikeBooking() {
 
   if (confirmed !== null) {
     return (
-      <div className="mt-12 rounded-3xl border border-[#22e6ff] bg-[#22e6ff]/10 p-8 text-center shadow-[0_0_40px_#22e6ff40] sm:p-12">
-        <p className="font-bebas text-7xl text-[#22e6ff] [text-shadow:0_0_20px_#22e6ff]">Strike! 🎳</p>
+      <div className="mt-12 rounded-3xl border border-[#f2f2ee] bg-[#f2f2ee]/10 p-8 text-center sm:p-12">
+        <p className="font-bebas text-7xl text-[#f2f2ee]">Strike! 🎳</p>
         <p className="mt-4 text-lg">
           Danke{confirmed ? `, ${confirmed}` : ""}! {lanes} {lanes === 1 ? "Bahn" : "Bahnen"} für {persons} Personen am {dateLabel} um {slot} Uhr ({duration} Std.) sind für dich reserviert.
         </p>
         <p className="mt-2 text-white/60">Total vor Ort: {total !== null && formatCHF(total)}</p>
         <p className="mt-6 text-xs text-white/40">(Demo: Es wurde keine echte Reservation gesendet.)</p>
-        <button onClick={() => setConfirmed(null)} className="mt-6 text-sm text-[#22e6ff] underline underline-offset-4">
+        <button onClick={() => setConfirmed(null)} className="mt-6 text-sm text-[#f2f2ee] underline underline-offset-4">
           Neue Reservation
         </button>
       </div>
@@ -80,7 +80,7 @@ export function StrikeBooking() {
 
   const box = "rounded-2xl border border-white/10 bg-white/[0.03] p-5 sm:p-6";
   const label = "mb-3 block text-xs uppercase tracking-[0.2em] text-white/55";
-  const input = "w-full rounded-xl border border-white/15 bg-[#0d0820] px-4 py-3.5 text-base text-white [color-scheme:dark] focus:border-[#ff2bd6] focus:outline-none";
+  const input = "w-full rounded-xl border border-white/15 bg-[#151515] px-4 py-3.5 text-base text-white [color-scheme:dark] focus:border-[#ff5a1f] focus:outline-none";
 
   return (
     <form onSubmit={onSubmit} className="mt-12 grid gap-5 lg:grid-cols-[1.4fr_1fr]">
@@ -92,10 +92,10 @@ export function StrikeBooking() {
           </label>
           <div>
             <span className={label}>2 · Personen</span>
-            <div className="flex items-center justify-between rounded-xl border border-white/15 bg-[#0d0820] p-1.5">
+            <div className="flex items-center justify-between rounded-xl border border-white/15 bg-[#151515] p-1.5">
               <button type="button" onClick={() => setPersons((p) => Math.max(1, p - 1))} className="h-11 w-11 rounded-lg bg-white/10 text-2xl" aria-label="Weniger Personen">−</button>
               <span className="font-bebas text-3xl">{persons}</span>
-              <button type="button" onClick={() => setPersons((p) => Math.min(30, p + 1))} className="h-11 w-11 rounded-lg bg-[#ff2bd6] text-2xl text-[#07040f]" aria-label="Mehr Personen">+</button>
+              <button type="button" onClick={() => setPersons((p) => Math.min(30, p + 1))} className="h-11 w-11 rounded-lg bg-[#ff5a1f] text-2xl text-[#0d0d0d]" aria-label="Mehr Personen">+</button>
             </div>
             <p className="mt-2 text-xs text-white/50">= {lanes} {lanes === 1 ? "Bahn" : "Bahnen"} (max. {strike.maxPerLane} pro Bahn)</p>
           </div>
@@ -117,8 +117,8 @@ export function StrikeBooking() {
                     isBooked
                       ? "cursor-not-allowed border-white/5 text-white/20 line-through"
                       : active
-                        ? "border-[#ff2bd6] bg-[#ff2bd6] text-[#07040f] shadow-[0_0_20px_#ff2bd6aa]"
-                        : "border-white/15 hover:border-[#ff2bd6]"
+                        ? "border-[#ff5a1f] bg-[#ff5a1f] text-[#0d0d0d]"
+                        : "border-white/15 hover:border-[#ff5a1f]"
                   }`}
                 >
                   {s}
@@ -138,7 +138,7 @@ export function StrikeBooking() {
                   type="button"
                   key={d}
                   onClick={() => setDuration(d)}
-                  className={`rounded-xl border py-3 text-sm font-semibold ${duration === d ? "border-[#22e6ff] bg-[#22e6ff] text-[#07040f]" : "border-white/15"}`}
+                  className={`rounded-xl border py-3 text-sm font-semibold ${duration === d ? "border-[#f2f2ee] bg-[#f2f2ee] text-[#0d0d0d]" : "border-white/15"}`}
                 >
                   {d} Std.
                 </button>
@@ -154,7 +154,7 @@ export function StrikeBooking() {
       </div>
 
       {/* Summary */}
-      <div className="h-fit rounded-3xl border border-[#ff2bd6]/50 bg-[linear-gradient(160deg,#1a0b2e,#0d0820)] p-6 shadow-[0_0_50px_#ff2bd630] sm:p-8 lg:sticky lg:top-32">
+      <div className="h-fit rounded-3xl border border-[#ff5a1f]/50 bg-[linear-gradient(160deg,#1b1b1b,#151515)] p-6 sm:p-8 lg:sticky lg:top-32">
         <p className="font-bebas text-3xl tracking-wider">Deine Reservation</p>
         <dl className="mt-5 space-y-3 text-sm">
           <Row k="Datum" v={dateLabel || "–"} />
@@ -164,7 +164,7 @@ export function StrikeBooking() {
         </dl>
         <div className="mt-6 flex items-baseline justify-between border-t border-white/15 pt-5">
           <span className="text-white/60">Total</span>
-          <span className="font-bebas text-5xl text-[#ff2bd6] [text-shadow:0_0_14px_#ff2bd690]">{total !== null ? formatCHF(total) : "–"}</span>
+          <span className="font-bebas text-5xl text-[#ff5a1f]">{total !== null ? formatCHF(total) : "–"}</span>
         </div>
         <div className="mt-6 space-y-3">
           <input name="name" required placeholder="Name" autoComplete="name" className={input} aria-label="Name" />
@@ -173,7 +173,7 @@ export function StrikeBooking() {
         <button
           type="submit"
           disabled={!slot}
-          className="mt-5 w-full rounded-xl bg-[#ff2bd6] py-4 font-bebas text-2xl tracking-wider text-[#07040f] shadow-[0_0_30px_#ff2bd6aa] transition-opacity disabled:opacity-40 disabled:shadow-none"
+          className="mt-5 w-full rounded-xl bg-[#ff5a1f] py-4 font-bebas text-2xl tracking-wider text-[#0d0d0d] transition-opacity disabled:opacity-40"
         >
           {slot ? "Verbindlich reservieren" : "Uhrzeit wählen"}
         </button>
@@ -195,7 +195,7 @@ function Row({ k, v }: { k: string; v: string }) {
 function Toggle({ checked, onChange, label }: { checked: boolean; onChange: (v: boolean) => void; label: string }) {
   return (
     <button type="button" role="switch" aria-checked={checked} onClick={() => onChange(!checked)} className="flex w-full items-center gap-3 text-left text-sm">
-      <span className={`relative h-6 w-11 shrink-0 rounded-full transition-colors ${checked ? "bg-[#22e6ff]" : "bg-white/15"}`}>
+      <span className={`relative h-6 w-11 shrink-0 rounded-full transition-colors ${checked ? "bg-[#f2f2ee]" : "bg-white/15"}`}>
         <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-white transition-all ${checked ? "left-[1.375rem]" : "left-0.5"}`} />
       </span>
       {label}

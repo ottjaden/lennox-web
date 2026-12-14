@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { site } from "@/lib/site";
+import { demos, site } from "@/lib/site";
 import { Logo } from "./Logo";
 
 export function Footer() {
@@ -18,9 +18,11 @@ export function Footer() {
             ))}
           </FooterCol>
           <FooterCol title="Beispiele">
-            <FooterLink href="/demos/restaurant">Restaurant</FooterLink>
-            <FooterLink href="/demos/lieferdienst">Lieferdienst</FooterLink>
-            <FooterLink href="/demos/bowling">Bowlingcenter</FooterLink>
+            {demos.map((d) => (
+              <FooterLink key={d.slug} href={`/demos/${d.slug}`}>
+                {d.style} · {d.type}
+              </FooterLink>
+            ))}
           </FooterCol>
           <FooterCol title="Kontakt">
             <a href={`mailto:${site.contact.email}`} className="break-all hover:text-accent">{site.contact.email}</a>

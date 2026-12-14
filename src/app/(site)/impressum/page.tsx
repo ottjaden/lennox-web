@@ -48,9 +48,9 @@ export default function ImpressumPage() {
             </p>
             <h3>Demo-Websites</h3>
             <p>
-              Die unter «Beispiele» gezeigten Betriebe (Trattoria Sole, Rapido Pizza Kurier, Strike Arena) sind frei
+              Die unter «Beispiele» gezeigten Betriebe (Trattoria Sole, Rapido Pizza Kurier, Weitblick Reisen, Strike Arena) sind frei
               erfunden und dienen ausschliesslich der Veranschaulichung. Reservationen und Bestellungen werden dort nicht
-              verarbeitet.
+              verarbeitet. Die Fotos der Demo «Weitblick Reisen» sind eigene Aufnahmen.
             </p>
           </section>
 

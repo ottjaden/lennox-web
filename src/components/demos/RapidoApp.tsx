@@ -63,12 +63,12 @@ export function RapidoApp() {
             <span className="hidden text-sm font-medium sm:inline">Pizza Kurier</span>
           </a>
           <div className="flex items-center gap-2">
-            <span className="hidden rounded-full bg-white px-3 py-1.5 text-sm font-medium sm:inline">🛵 {rapido.deliveryTime}</span>
+            <span className="hidden rounded-full bg-white px-3 py-1.5 text-sm font-medium sm:inline">Lieferzeit {rapido.deliveryTime}</span>
             <button
               onClick={() => setSheetOpen(true)}
               className="flex items-center gap-2 rounded-full bg-[#1f1a17] px-4 py-2 text-sm font-medium text-white lg:hidden"
             >
-              🛒 <span key={bump} className="animate-[rise_.35s_ease-out]">{count}</span>
+              <CartIcon className="h-4 w-4" /> <span key={bump} className="animate-[rise_.35s_ease-out]">{count}</span>
             </button>
           </div>
         </div>
@@ -113,7 +113,7 @@ export function RapidoApp() {
             <div className="absolute inset-[8%] rounded-full bg-[#ffc93c]" />
             <Pizza className="relative w-full animate-[spin_40s_linear_infinite]" variant={0} />
             <span className="absolute left-0 top-[10%] rotate-[-8deg] rounded-2xl bg-white px-3 py-2 text-sm font-semibold shadow-[3px_3px_0_#1f1a17]">
-              🔥 Steinofen
+              Aus dem Steinofen
             </span>
             <span className="absolute bottom-[8%] right-0 rotate-[6deg] rounded-2xl bg-[#2fbf71] px-3 py-2 text-sm font-semibold text-white shadow-[3px_3px_0_#1f1a17]">
               Ab {formatCHF(rapido.minOrder)}
@@ -123,10 +123,10 @@ export function RapidoApp() {
 
         <div className="border-y-2 border-[#1f1a17] bg-[#ff4b2b] py-3 text-white">
           <div className="mx-auto flex max-w-6xl flex-wrap justify-center gap-x-8 gap-y-1 px-4 text-sm font-medium sm:text-base">
-            <span>🛵 Lieferung gratis</span>
-            <span>⏱ {rapido.deliveryTime}</span>
-            <span>💳 TWINT oder bar</span>
-            <span>📍 PLZ {rapido.zipRange.from}–{rapido.zipRange.to}</span>
+            <span>Lieferung gratis</span>
+            <span>{rapido.deliveryTime}</span>
+            <span>TWINT, Karte oder bar</span>
+            <span>PLZ {rapido.zipRange.from}–{rapido.zipRange.to}</span>
           </div>
         </div>
       </section>
@@ -141,7 +141,7 @@ export function RapidoApp() {
                 href={`#cat-${c.id}`}
                 className="shrink-0 rounded-full border-2 border-[#1f1a17] bg-white px-4 py-2 text-sm font-semibold hover:bg-[#ffc93c]"
               >
-                {c.emoji} {c.label}
+                {c.label}
               </a>
             ))}
           </nav>
@@ -149,7 +149,7 @@ export function RapidoApp() {
           {rapido.categories.map((c, ci) => (
             <div key={c.id} id={`cat-${c.id}`} className="mb-12 scroll-mt-44">
               <h2 className="mb-5 text-3xl font-bold sm:text-4xl">
-                {c.label} <span className="text-2xl">{c.emoji}</span>
+                {c.label}
               </h2>
               <div className="grid gap-4 sm:grid-cols-2">
                 {c.items.map((item, ii) => {
@@ -162,13 +162,13 @@ export function RapidoApp() {
                       }`}
                     >
                       <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-[#fff4dc]">
-                        {c.id === "pizza" ? <Pizza className="h-16 w-16" variant={ii} /> : <span className="text-4xl">{c.emoji}</span>}
+                        {c.id === "pizza" ? <Pizza className="h-16 w-16" variant={ii} /> : <ItemIcon kind={c.id} className="h-14 w-14" />}
                       </div>
                       <div className="flex min-w-0 flex-1 flex-col">
                         <div className="flex flex-wrap items-center gap-1.5">
                           <h3 className="text-lg font-semibold leading-tight">{item.name}</h3>
                           {item.tag && <span className="rounded-full bg-[#ffc93c] px-2 py-0.5 text-[11px] font-semibold">{item.tag}</span>}
-                          {item.veg && ci < 3 && <span className="text-xs" title="Vegetarisch">🌱</span>}
+                          {item.veg && ci < 3 && <span className="rounded-full border border-[#2fbf71] px-1.5 text-[10px] font-semibold uppercase text-[#1d9a57]">Vegi</span>}
                         </div>
                         <p className="mt-0.5 text-sm text-[#1f1a17]/60">{item.desc}</p>
                         <div className="mt-auto flex items-center justify-between pt-3">
@@ -311,7 +311,7 @@ function Cart({
   const canOrder = lines.length > 0 && missing === 0 && zipState === "ok" && name.trim() && street.trim();
 
   const message = [
-    "Hallo Rapido! 🍕 Ich möchte bestellen:",
+    "Hallo Rapido! Ich möchte bestellen:",
     "",
     ...lines.map((l) => `${l.qty}× ${l.item.name} (${formatCHF(l.qty * l.item.price)})`),
     "",
@@ -334,7 +334,7 @@ function Cart({
       <h2 className="text-2xl font-bold">Dein Warenkorb</h2>
       {lines.length === 0 ? (
         <div className="py-10 text-center">
-          <p className="text-5xl">🛒</p>
+          <CartIcon className="mx-auto h-12 w-12 text-[#1f1a17]/25" />
           <p className="mt-3 text-[#1f1a17]/60">Noch leer. Wie wär&apos;s mit einer Margherita?</p>
         </div>
       ) : (
@@ -426,6 +426,43 @@ function WhatsAppIcon() {
   return (
     <svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor" aria-hidden="true">
       <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z" />
+    </svg>
+  );
+}
+
+function CartIcon({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M3 4h2l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 8H6.2" />
+      <circle cx="9.5" cy="20" r="1.3" />
+      <circle cx="17.5" cy="20" r="1.3" />
+    </svg>
+  );
+}
+
+/** Flache Mini-Illustrationen statt Emojis */
+function ItemIcon({ kind, className = "" }: { kind: string; className?: string }) {
+  if (kind === "salat")
+    return (
+      <svg viewBox="0 0 64 64" className={className} aria-hidden="true">
+        <path d="M8 30h48a24 22 0 0 1-48 0Z" fill="#fff" stroke={ink} strokeWidth="2.5" />
+        <circle cx="22" cy="26" r="8" fill="#3f8f3a" stroke={ink} strokeWidth="2" />
+        <circle cx="36" cy="23" r="9" fill="#6fbf4a" stroke={ink} strokeWidth="2" />
+        <circle cx="46" cy="27" r="6" fill="#e84a2a" stroke={ink} strokeWidth="2" />
+      </svg>
+    );
+  if (kind === "dessert")
+    return (
+      <svg viewBox="0 0 64 64" className={className} aria-hidden="true">
+        <path d="M10 46 32 18l22 28Z" fill="#ffe2b8" stroke={ink} strokeWidth="2.5" strokeLinejoin="round" />
+        <path d="M10 46h44v8H10Z" fill="#8a5a3b" stroke={ink} strokeWidth="2.5" strokeLinejoin="round" />
+        <circle cx="32" cy="16" r="5" fill="#e84a2a" stroke={ink} strokeWidth="2" />
+      </svg>
+    );
+  return (
+    <svg viewBox="0 0 64 64" className={className} aria-hidden="true">
+      <path d="M26 6h12v10l6 8v32a4 4 0 0 1-4 4H24a4 4 0 0 1-4-4V24l6-8Z" fill="#ffc93c" stroke={ink} strokeWidth="2.5" strokeLinejoin="round" />
+      <path d="M20 32h24v14H20Z" fill="#ff4b2b" stroke={ink} strokeWidth="2.5" />
     </svg>
   );
 }

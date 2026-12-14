@@ -96,7 +96,7 @@ export const site = {
     demosIntro: {
       eyebrow: "Beispiele",
       title: "So könnte deine Website aussehen.",
-      lead: "Drei Demo-Websites, jede mit eigenem Design und echten Funktionen. Klick dich durch, auch auf dem Handy.",
+      lead: "Vier Stile, benannt nach Städten: von schlicht bis interaktiv. Klick auf ein Beispiel und probier es direkt aus, auch auf dem Handy.",
     },
     process: {
       eyebrow: "Ablauf",
@@ -307,36 +307,61 @@ export const site = {
   },
 } as const;
 
-/** Übersicht der Demo-Websites (für Startseite & /demos) */
+/**
+ * Die 4 Stile (benannt nach Städten) mit je einer Demo-Website.
+ * Reihenfolge = Reihenfolge auf der Website.
+ */
 export const demos = [
   {
     slug: "restaurant",
+    style: "Oslo",
+    styleTagline: "Schlicht & klar",
+    styleText: "Ruhig, aufgeräumt, nur das Wesentliche. Ideal für den Start.",
     name: "Trattoria Sole",
     type: "Restaurant",
     url: "trattoria-sole.ch",
     description:
-      "Warmes, elegantes Design für ein italienisches Restaurant. Mit Speisekarte, Tischreservation, Öffnungszeiten, Anfahrt und Galerie.",
-    features: ["Speisekarte", "Tischreservation", "Öffnungszeiten", "Galerie"],
+      "Ein schlichter, klarer Auftritt für ein italienisches Restaurant: Speisekarte, Öffnungszeiten, Tischreservation und Anfahrt auf einen Blick.",
+    features: ["Speisekarte", "Tischreservation", "Öffnungszeiten", "Anfahrt"],
     theme: "sole",
   },
   {
     slug: "lieferdienst",
+    style: "Mailand",
+    styleTagline: "Modern & eigenständig",
+    styleText: "Kräftige Farben, klare Formen und viel Charakter.",
     name: "Rapido Pizza Kurier",
     type: "Lieferdienst",
     url: "rapido-kurier.ch",
     description:
-      "Frisches, verspieltes Design für einen Pizza-Kurier. Mit funktionierendem Warenkorb, PLZ-Prüfung und Bestellung per WhatsApp.",
+      "Ein mutiges, eigenständiges Design für einen Pizza-Kurier. Mit funktionierendem Warenkorb, PLZ-Prüfung und Bestellung per WhatsApp.",
     features: ["Warenkorb", "PLZ-Check", "Mindestbestellwert", "WhatsApp-Bestellung"],
     theme: "rapido",
   },
   {
+    slug: "reisebuero",
+    style: "Lissabon",
+    styleTagline: "Mit echten Fotos",
+    styleText: "Grosse Bilder, warme Stimmung. Für Betriebe mit schönen Fotos.",
+    name: "Weitblick Reisen",
+    type: "Reisebüro",
+    url: "weitblick-reisen.ch",
+    description:
+      "Ein bildstarker Auftritt für ein Reisebüro. Grosse Fotos, Reisen nach Kategorie filtern und direkt eine Reise anfragen.",
+    features: ["Grosse Fotos", "Filter", "Reise-Details", "Anfrageformular"],
+    theme: "weitblick",
+  },
+  {
     slug: "bowling",
+    style: "Tokio",
+    styleTagline: "Interaktiv & verspielt",
+    styleText: "Animationen, Effekte und sogar ein Mini-Game. Ein Erlebnis.",
     name: "Strike Arena",
     type: "Bowlingcenter",
     url: "strike-arena.ch",
     description:
-      "Dunkles Neon-Design für ein Bowlingcenter. Mit Bahnreservation, Preisliste, Kindergeburtstagen, Firmenevents und Bar.",
-    features: ["Bahnreservation", "Preisliste", "Events", "Bar & Snacks"],
+      "Eine interaktive Website für ein Bowlingcenter: Mini-Bowling-Game im Browser, Bahnreservation, Preise, Events und Bar.",
+    features: ["Bowling-Game", "Bahnreservation", "Animationen", "Events"],
     theme: "strike",
   },
 ] as const;
